@@ -45,6 +45,7 @@ namespace IsThereAnyDeal
         public string SteamPriceCountry { get; set; } = "CO";
         public string EpicPriceCountry { get; set; } = "UA";
         public string OtherPriceCountry { get; set; }
+        public List<MarketChoice> AdditionalMarkets { get; set; } = new List<MarketChoice>();
         public List<RegionalGame> SavedPriceGames { get; set; } = new List<RegionalGame>();
 
         private bool _enableSteam;

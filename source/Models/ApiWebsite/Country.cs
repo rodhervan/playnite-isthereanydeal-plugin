@@ -26,5 +26,15 @@ namespace IsThereAnyDeal.Models.ApiWebsite
 
         [SerializationPropertyName("rCurrency")]
         public string RCurrency { get; set; }
+
+        [DontSerialize]
+        public string MarketLabel
+        {
+            get
+            {
+                var title = Alpha2 == "US" ? "United States" : Alpha2 == "GB" ? "United Kingdom" : Name;
+                return string.IsNullOrEmpty(Currency) ? title : title + " (" + Currency + ")";
+            }
+        }
     }
 }

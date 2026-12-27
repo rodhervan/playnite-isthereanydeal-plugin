@@ -5,11 +5,19 @@ This local fork of [Lacro59’s IsThereAnyDeal 3.5](https://github.com/Lacro59/p
 ## Compare a game
 
 1. Open the price-tag icon in Playnite. Choose **Regional prices**.
-2. Pick a country for Steam, Epic Games Store and the remaining stores. Choose **Steam and Epic only** under Other stores to hide the rest.
+2. Pick a country for Steam, Epic Games Store and the remaining stores. The country sets the market. Its currency appears in parentheses. **Other stores** includes all available offers from the remaining stores in the selected country. **Off** disables that group without hiding individually added comparisons.
 3. Enter a title and press Enter. Choose the intended edition. The table sorts available prices by their estimated USD amount and shows the original currency, price, discount and source.
 4. Use **Save game** to keep the selected game locally. **Add by title** saves the typed name even without a catalog match. Explicit names can be resolved to a unique exact match when checked. Select a saved game to refresh its prices. **Remove from saved** affects this local list only.
 
 Use **My wishlist** to pick an imported game or **Compare in USD** on its Wishlist card. The original Wishlist tab, alerts and price histories retain their original single-country behavior. The comparison does not submit purchases or change store account settings. It has no recommendation feed.
+
+## Compare the same store in multiple countries
+
+Use **+ Add store** in the country bar. Pick a store and a country, then choose **Add**. For example, keep Steam set to Colombia and add a second Steam selector for the United States. One row shows the Colombian offer and its USD equivalent. The other shows the US store price. Both use the same game and exchange-rate snapshot.
+
+Use the new selector to change its country or **×** to remove that comparison. The add-on remembers the selectors across restarts. You can add individual stores, such as GOG, or another **Other stores** group. Existing offers stay in the table. When a group and an individual choice cover the same offer, the table lists it once. Battle.net offers appear as **Battle.net (Blizzard)**.
+
+The country menu shows the expected local currency. If IsThereAnyDeal quotes a different currency, check **Source** for the currency notice. An unavailable offer is never treated as a zero price.
 
 ## Setup and data sources
 

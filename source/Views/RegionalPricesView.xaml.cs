@@ -39,15 +39,7 @@ namespace IsThereAnyDeal.Views
             {
                 var settings = Model.Settings;
                 if (settings.SavedPriceGames == null) settings.SavedPriceGames = new List<RegionalGame>();
-                var countries = settings.Countries.Where(c => !string.IsNullOrWhiteSpace(c.Currency) &&
-                    c.Alpha2?.Length == 2).OrderBy(c => c.Name).ToList();
-                SteamMarket.ItemsSource = countries;
-                EpicMarket.ItemsSource = countries.ToList();
-                OtherMarket.ItemsSource = new[] { new Country { Alpha2 = "-", Name = "Steam and Epic only" } }
-                    .Concat(countries).ToList();
-                SteamMarket.SelectedValue = settings.SteamPriceCountry ?? "CO";
-                EpicMarket.SelectedValue = settings.EpicPriceCountry ?? "UA";
-                OtherMarket.SelectedValue = settings.OtherPriceCountry ?? settings.CountrySelected?.Alpha2 ?? "US";
+                InitializeMarkets(settings);
                 initialized = true;
                 if (Saved.Count > 0) ShowSaved();
                 else ShowWishlist(null);
@@ -249,18 +241,6 @@ namespace IsThereAnyDeal.Views
             }
         }
 
-        private void MarketChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (!initialized || SteamMarket.SelectedItem == null || EpicMarket.SelectedItem == null ||
-                OtherMarket.SelectedItem == null) return;
-            var settings = Model.Settings;
-            settings.SteamPriceCountry = (string)SteamMarket.SelectedValue;
-            settings.EpicPriceCountry = (string)EpicMarket.SelectedValue;
-            settings.OtherPriceCountry = (string)OtherMarket.SelectedValue;
-            Model.Plugin.SavePluginSettings(settings);
-            Compare();
-        }
-
         private void GameChanged(object sender, SelectionChangedEventArgs e)
         {
             if (!changing && Games.SelectedItem != null) Compare();
@@ -271,11 +251,7 @@ namespace IsThereAnyDeal.Views
             var game = Games.SelectedItem as RegionalGame;
             if (game == null) return;
             UpdateSaveButton();
-            var steam = SteamMarket.SelectedItem as Country;
-            var epic = EpicMarket.SelectedItem as Country;
-            var other = OtherMarket.SelectedItem as Country;
-            if (steam == null || epic == null || other == null) return;
-            if (other.Alpha2 == "-") other = null;
+            var selections = CurrentMarkets();
             var ct = Begin(game.Title, "Checking store prices and today's exchange rates…");
             try
             {
@@ -292,7 +268,7 @@ namespace IsThereAnyDeal.Views
                         if (Saved.Contains(game)) Model.Plugin.SavePluginSettings(Model.Settings);
                     }
                 }
-                var data = await Task.Run(() => PriceComparison.LoadAsync(game, steam, epic, other, ct), ct);
+                var data = await Task.Run(() => PriceComparison.LoadMarketsAsync(game, selections, countries, ct), ct);
                 if (ct.IsCancellationRequested) return;
                 Prices.ItemsSource = data.Rows;
                 int count = data.Rows.Count(x => x.Usd.HasValue);

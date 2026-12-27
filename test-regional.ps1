@@ -51,3 +51,31 @@ foreach ($code in 'COP','UAH','EUR') {
 }
 if (!$data.Rows[0].Best) { throw 'Lowest price not highlighted' }
 'Three currencies checked against one snapshot.'
+
+$markets = New-Object 'System.Collections.Generic.List[IsThereAnyDeal.Services.MarketChoice]'
+function Add-ComparisonMarket([int]$shop, [string]$code) {
+    $market = New-Object IsThereAnyDeal.Services.MarketChoice
+    $market.ShopId = $shop
+    $market.CountryCode = $code
+    $markets.Add($market)
+}
+Add-ComparisonMarket 61 CO
+Add-ComparisonMarket 61 US
+Add-ComparisonMarket 61 US
+Add-ComparisonMarket 16 UA
+Add-ComparisonMarket 0 DE
+Add-ComparisonMarket 35 DE
+Add-ComparisonMarket 35 US
+$countries = New-Object 'System.Collections.Generic.List[IsThereAnyDeal.Models.ApiWebsite.Country]'
+foreach ($country in @($co, $ua, $de, (New-Market US USD))) { $countries.Add($country) }
+$comp=[IsThereAnyDeal.Services.PriceComparison]::LoadMarketsAsync($game,$markets,$countries,$ct).GetAwaiter().GetResult()
+$comp.Rows | Format-Table Store,Market,Local,Converted
+foreach ($pair in @('Steam/CO','Steam/US','Epic Games Store/UA','GOG/US','GOG/DE')) {
+    $rows = @($comp.Rows | Where-Object { ($_.Store + '/' + $_.Market) -eq $pair })
+    if ($rows.Count -ne 1 -or $null -eq $rows[0].Usd) { throw "Expected exactly one live offer for $pair" }
+}
+if (@($comp.Rows | Where-Object { $_.Market -eq 'US' -and $_.Store -notin 'GOG','Steam' }).Count) {
+    throw 'Single-shop selection returned other stores'
+}
+if (@($comp.Rows | Where-Object { $_.Market -eq 'DE' }).Count -lt 2) { throw 'Named shop hid group offers' }
+'Multiple countries, duplicate selections and preserved store group passed.'

@@ -206,6 +206,7 @@
     <Compile Include="Services\RegionalPrices.cs" />
     <Compile Include="Services\LocalStorePrices.cs" />
     <Compile Include="Services\PriceComparison.cs" />
+    <Compile Include="Views\RegionalMarkets.cs" />
     <Compile Include="Views\RegionalPricesView.xaml.cs">
       <DependentUpon>RegionalPricesView.xaml</DependentUpon>
     </Compile>
