@@ -42,6 +42,10 @@ namespace IsThereAnyDeal
         public List<Country> Countries => IsThereAnyDealApi.GetCountries();
         public Country CountrySelected { get; set; } = new Country { Alpha2 = "US", Alpha3 = "USA", M49 = "003", Name = "United States of America", Currency = "USD", RCurrency = "USD" };
         public List<ItadShops> Stores { get; set; } = new List<ItadShops>();
+        public string SteamPriceCountry { get; set; } = "CO";
+        public string EpicPriceCountry { get; set; } = "UA";
+        public string OtherPriceCountry { get; set; }
+        public List<RegionalGame> SavedPriceGames { get; set; } = new List<RegionalGame>();
 
         private bool _enableSteam;
         public bool EnableSteam { get => _enableSteam; set => SetValue(ref _enableSteam, value); }

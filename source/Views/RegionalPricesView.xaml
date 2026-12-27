@@ -1,0 +1,122 @@
+﻿<UserControl x:Class="IsThereAnyDeal.Views.RegionalPricesView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <BooleanToVisibilityConverter x:Key="Visible"/>
+  <Style TargetType="TextBlock" x:Key="Caption">
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Opacity" Value="0.75"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+  </Style>
+ </UserControl.Resources>
+ <Grid Margin="12,14,12,8">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+  </Grid.RowDefinitions>
+  <WrapPanel>
+   <StackPanel Margin="0,0,16,10">
+    <TextBlock Style="{StaticResource Caption}" Text="Steam" Margin="0,0,0,5"/>
+    <ComboBox x:Name="SteamMarket" DisplayMemberPath="Name" SelectedValuePath="Alpha2"
+              Width="202" SelectionChanged="MarketChanged"/>
+   </StackPanel>
+   <StackPanel Margin="0,0,16,10">
+    <TextBlock Style="{StaticResource Caption}" Text="Epic Games Store" Margin="0,0,0,5"/>
+    <ComboBox x:Name="EpicMarket" DisplayMemberPath="Name" SelectedValuePath="Alpha2"
+              Width="202" SelectionChanged="MarketChanged"/>
+   </StackPanel>
+   <StackPanel Margin="0,0,16,10">
+    <TextBlock Style="{StaticResource Caption}" Text="Other stores" Margin="0,0,0,5"/>
+    <ComboBox x:Name="OtherMarket" DisplayMemberPath="Name" SelectedValuePath="Alpha2"
+              Width="224" SelectionChanged="MarketChanged"/>
+   </StackPanel>
+   <Button VerticalAlignment="Bottom" Margin="0,0,0,10" Content="Refresh prices" Click="RefreshClick"/>
+  </WrapPanel>
+  <Border Grid.Row="1" Height="1" Background="{DynamicResource NormalBorderBrush}" Margin="0,6,0,15"/>
+  <Grid Grid.Row="2">
+   <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="26*" MinWidth="216" MaxWidth="400"/><ColumnDefinition Width="20"/><ColumnDefinition Width="74*"/>
+   </Grid.ColumnDefinitions>
+   <Grid>
+    <Grid.RowDefinitions>
+     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+     <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <TextBlock Text="Find a game" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12"/>
+    <DockPanel Grid.Row="1">
+     <Button DockPanel.Dock="Right" Content="Search" Margin="6,0,0,0" Click="SearchClick"/>
+     <TextBox x:Name="Query" MaxLength="160" KeyDown="SearchKey" ToolTip="Enter a title to search IsThereAnyDeal"/>
+    </DockPanel>
+    <UniformGrid Grid.Row="2" Rows="1" Margin="0,12,0,0">
+     <Button Click="SavedClick" x:Name="SavedButton" Margin="0,0,4,0" Content="Saved games"/>
+     <Button Click="WishlistClick" Margin="4,0,0,0" Content="My wishlist"/>
+    </UniformGrid>
+    <DockPanel Grid.Row="3" Margin="0,10,0,8">
+     <Button DockPanel.Dock="Right" Click="CustomClick" Content="Add by title" ToolTip="Save the exact text in the search box, even without a catalog match."/>
+     <TextBlock x:Name="ResultCount" Style="{StaticResource Caption}" Margin="0,0,6,0"/>
+    </DockPanel>
+    <ListBox Grid.Row="4" x:Name="Games" SelectionChanged="GameChanged"
+      ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch"
+      VirtualizingPanel.ScrollUnit="Pixel">
+     <ListBox.ItemTemplate>
+      <DataTemplate>
+       <TextBlock Text="{Binding Title}" TextWrapping="Wrap" Margin="8,7" />
+      </DataTemplate>
+     </ListBox.ItemTemplate>
+    </ListBox>
+   </Grid>
+   <Grid Grid.Column="2">
+    <Grid.RowDefinitions>
+     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <DockPanel>
+     <Button x:Name="SaveButton" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="12,0,0,0"
+             Visibility="Collapsed" Click="SaveClick" Content="Save game"/>
+     <TextBlock x:Name="Heading" VerticalAlignment="Center" FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+    <TextBlock x:Name="Info" Grid.Row="1" Margin="0,5,0,14" TextWrapping="Wrap" Opacity="0.8"/>
+    <DataGrid x:Name="Prices" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource NormalBorderBrush}"
+      RowHeight="52" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False"
+      CanUserSortColumns="False" VirtualizingPanel.ScrollUnit="Pixel" SelectionMode="Single">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="Store" Binding="{Binding Store}" Width="1.4*" MinWidth="104"/>
+      <DataGridTextColumn Header="Country" Binding="{Binding Market}" Width="1.25*" MinWidth="85"/>
+      <DataGridTextColumn Header="Store price" Binding="{Binding Local}" Width="1.25*" MinWidth="114"/>
+      <DataGridTemplateColumn Header="USD estimate" Width="1.15*" MinWidth="106">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate>
+         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="{Binding Converted}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <TextBlock Text="Lowest" Margin="8,0,0,0" Foreground="{DynamicResource GlyphBrush}" FontSize="12"
+                     VerticalAlignment="Center" Visibility="{Binding Best,Converter={StaticResource Visible}}"/>
+         </StackPanel>
+        </DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+      <DataGridTextColumn Header="Discount" Binding="{Binding Saving}" Width="0.7*" MinWidth="65"/>
+      <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="1.1*" MinWidth="100"/>
+      <DataGridTemplateColumn Width="78">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate>
+         <Button Content="Open" Click="OpenOffer" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Visibility="{Binding HasLink,Converter={StaticResource Visible}}"/>
+        </DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+     </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="3" Margin="0,12,0,0">
+     <WrapPanel>
+      <TextBlock Style="{StaticResource Caption}" x:Name="RateDate" Margin="0,0,8,0"/>
+      <TextBlock VerticalAlignment="Center" FontSize="13">
+       <Hyperlink Foreground="{DynamicResource GlyphBrush}" Click="RateSource">Rates By Exchange Rate API</Hyperlink>
+      </TextBlock>
+     </WrapPanel>
+     <TextBlock Style="{StaticResource Caption}" Margin="0,5,0,0" TextWrapping="Wrap"
+      Text="Prices are estimates. Check the store for availability and fees. Countries here only affect this comparison."/>
+    </StackPanel>
+   </Grid>
+  </Grid>
+ </Grid>
+</UserControl>

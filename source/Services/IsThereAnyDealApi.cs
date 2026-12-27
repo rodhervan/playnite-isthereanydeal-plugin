@@ -26,7 +26,7 @@ namespace IsThereAnyDeal.Services
     /// Core service class for interacting with the IsThereAnyDeal (ITAD) API and managing multi-store wishlists.
     /// Handles data retrieval for prices, giveaways, and shop configurations.
     /// </summary>
-    public class IsThereAnyDealApi
+    public partial class IsThereAnyDealApi
     {
 
         private static ILogger Logger => LogManager.GetLogger();

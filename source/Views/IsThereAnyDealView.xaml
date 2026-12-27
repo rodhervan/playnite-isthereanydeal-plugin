@@ -859,6 +859,8 @@
                                                                        VerticalAlignment="Center"/>
                                                         </StackPanel>
 
+                                                        <Button DockPanel.Dock="Right" Content="Compare in USD" Margin="8,0"
+                                                                Click="CompareInUsd"/>
                                                         <TextBlock Text="{Binding Name, FallbackValue=Name}"
                                                                    Style="{DynamicResource BaseTextBlockStyle}"
                                                                    FontWeight="Bold"
@@ -1070,6 +1072,7 @@
                 </Grid>
             </TabItem>
 
+            <TabItem Header="Regional prices" x:Name="RegionalTab"/>
             <TabItem Header="{DynamicResource LOCItadGiveaways}">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>

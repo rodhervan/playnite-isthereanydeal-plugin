@@ -313,6 +313,7 @@ namespace IsThereAnyDeal
 
             bool updateWishlistOnStart = PluginSettingsViewModel.Settings.UpdateWishlist.OnStart;
             bool updatePriceOnStart = PluginSettingsViewModel.Settings.UpdatePrice.OnStart;
+            Task storeInitialization = Task.Run(InitializeStoresAsync);
 
             if (updateWishlistOnStart || updatePriceOnStart)
             {
@@ -320,10 +321,16 @@ namespace IsThereAnyDeal
                 bool cacheOnly = !updateWishlistOnStart;
                 bool forcePrice = true;
 
-                _ = Task.Run(() =>
+                _ = Task.Run(async () =>
                 {
                     try
                     {
+                        // A live wishlist refresh needs the store clients and their account settings.
+                        if (!cacheOnly)
+                        {
+                            await storeInitialization.ConfigureAwait(false);
+                        }
+
                         Logger.Info($"[Startup][update] starting cacheOnly={cacheOnly} forcePrice={forcePrice} wishlistOnStart={updateWishlistOnStart} priceOnStart={updatePriceOnStart}");
                         IsThereAnyDealApi isThereAnyDealApi = new IsThereAnyDealApi();
                         _ = isThereAnyDealApi.LoadWishlist(this, cacheOnly, forcePrice);
@@ -343,8 +350,7 @@ namespace IsThereAnyDeal
             }
 
 
-            // StoreAPI Initialization
-            Task.Run(async () =>
+            async Task InitializeStoresAsync()
             {
                 bool steamLoadUser = PluginSettingsViewModel.Settings.PluginState.SteamIsEnabled && PluginSettingsViewModel.Settings.EnableSteam;
                 bool epicLoadUser = PluginSettingsViewModel.Settings.PluginState.EpicIsEnabled && PluginSettingsViewModel.Settings.EnableEpic;
@@ -395,9 +401,9 @@ namespace IsThereAnyDeal
                     })
                 };
 
-                await Task.WhenAll(tasks);
+                await Task.WhenAll(tasks).ConfigureAwait(false);
                 Logger.Info("[Store][init] batch completed");
-            });
+            }
         }
 
         // Add code to be executed when Playnite is shutting down.

@@ -14,6 +14,7 @@ namespace IsThereAnyDeal.Views
     public partial class IsThereAnyDealView : UserControl
     {
         private IsThereAnyDealViewModel ViewModel { get; }
+        private readonly RegionalPricesView Comparison = new RegionalPricesView();
 
 
         /// <summary>
@@ -30,6 +31,8 @@ namespace IsThereAnyDeal.Views
             ViewModel.SelectionRequested += (s, item) => SelectWishlistItem(item);
 
             DataContext = ViewModel;
+            RegionalTab.Content = Comparison;
+            RegionalTab.IsSelected = string.IsNullOrEmpty(id) && !filterAlerts;
 
             // Sidebar: leave root background unset (theme shows through), like SSV manager.
             // Dialog: apply WindowBackgourndBrush when this view is the window content, like SSV gallery.
@@ -38,6 +41,15 @@ namespace IsThereAnyDeal.Views
                 ApplyHostBackground();
                 ViewModel.Initialize(id);
             };
+        }
+
+        private void CompareInUsd(object sender, RoutedEventArgs e)
+        {
+            if ((sender as FrameworkElement)?.DataContext is Wishlist item)
+            {
+                RegionalTab.IsSelected = true;
+                Comparison.ShowWishlistItem(item);
+            }
         }
 
         /// <summary>
