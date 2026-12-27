@@ -1,65 +1,36 @@
-[![Crowdin](https://badges.crowdin.net/playnite-extensions/localized.svg)](https://crowdin.com/project/playnite-extensions)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Lacro59/playnite-isthereanydeal-plugin?cacheSeconds=5000&logo=github)](https://github.com/Lacro59/playnite-isthereanydeal-plugin/releases/latest)
-[![GitHub Release Date](https://img.shields.io/github/release-date/Lacro59/playnite-isthereanydeal-plugin?cacheSeconds=5000)](https://github.com/Lacro59/playnite-isthereanydeal-plugin/releases/latest)
-[![Github Lastest Releases](https://img.shields.io/github/downloads/Lacro59/playnite-isthereanydeal-plugin/latest/total.svg)]()
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/Lacro59/playnite-isthereanydeal-plugin)](https://github.com/Lacro59/playnite-isthereanydeal-plugin/graphs/commit-activity)
-[![GitHub contributors](https://img.shields.io/github/contributors/Lacro59/playnite-isthereanydeal-plugin?cacheSeconds=5000)](https://github.com/Lacro59/playnite-isthereanydeal-plugin/graphs/contributors)
-[![GitHub](https://img.shields.io/github/license/Lacro59/playnite-isthereanydeal-plugin?cacheSeconds=50000)](https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/LICENSE)
+# Regional prices for Playnite
 
-# playnite-isthereanydeal-plugin
-Extension for [Playnite](https://playnite.link).  
+Compare a game across stores and countries in **Playnite Desktop**. Each offer shows the original store price alongside a USD estimate calculated from daily exchange rates. Search for any game, save it locally, or start from an imported wishlist.
 
-## Informations
-This plugin gets [IsThereAnyDeal](https://isthereanydeal.com) data in application database from stores wishlist.  
-The plugin is a alternative version to [bburky](https://github.com/bburky/isthereanydeal-playnite).
+**[Download the latest release](https://github.com/rodhervan/playnite-isthereanydeal-plugin/releases/latest)** · [Setup and data sources](REGIONAL-PRICES.md) · [Report a problem](https://github.com/rodhervan/playnite-isthereanydeal-plugin/issues)
 
-<a href="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/main_01.jpg?raw=true">
-  <picture>
-    <img alt="main_01" src="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/main_01.jpg?raw=true" height="150px">
-  </picture>
-</a>
-<a href="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/main_02.jpg?raw=true">
-  <picture>
-    <img alt="main_01" src="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/main_02.jpg?raw=true" height="150px">
-  </picture>
-</a>
-<a href="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/control_01.jpg?raw=true">
-  <picture>
-    <img alt="steamgriddb_01" src="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/control_01.jpg?raw=true" height="150px">
-  </picture>
-</a>
-<a href="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_01.jpg?raw=true">
-  <picture>
-    <img alt="settings_01" src="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_01.jpg?raw=true" height="150px">
-  </picture>
-</a>
-<a href="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_02.jpg?raw=true">
-  <picture>
-    <img alt="settings_01" src="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_02.jpg?raw=true" height="150px">
-  </picture>
-</a>
-<a href="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_03.jpg?raw=true">
-  <picture>
-    <img alt="settings_01" src="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_03.jpg?raw=true" height="150px">
-  </picture>
-</a>
-<a href="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_04.jpg?raw=true">
-  <picture>
-    <img alt="settings_01" src="https://github.com/Lacro59/playnite-isthereanydeal-plugin/blob/master/forum/settings_04.jpg?raw=true" height="150px">
-  </picture>
-</a>
+## Install
 
-With this plugin you can:
-* Retrieve your wishlist from Steam, GOG, Epic Games Store, Humble Bundle and Xbox.
-* Import your Steam wishlist manually.
-* Remove a game from your wishlist on GOG and Epic Games Store (currently broken).
-* Display the best price for games in your wishlist.
-* Receive notifications when a discount exceeds a defined threshold.
-* View available giveaways.
-* Receive notifications for new giveaways.
+1. Back up your IsThereAnyDeal add-on settings if you use the original version.
+2. Download the `.pext` file from the release assets and open it with Playnite Desktop.
+3. Confirm the installation and restart Playnite when prompted. Open the price-tag icon and select **Regional prices**.
 
-## Translations
-You can help to translate the extensions do different languages via the project [Crowdin](https://crowdin.com/project/playnite-extensions) page.
+This fork shares the original extension ID. Installing it **replaces the original add-on** and keeps its settings. An update from the upstream Playnite catalog can replace the fork.
 
-## More
-Remember to support [Playnite](https://www.patreon.com/playnite) and [IsThereAnyDeal](https://isthereanydeal.com).
+## Compare the same store in two countries
+
+Set **Steam** to Colombia. Choose **+ Add store**, select **Steam** again, choose **United States**, then click **Add**. Search for a game and select its edition. Where both offers are available, compare the Colombian price in COP, its USD estimate, and the US store price in dollars.
+
+You can add more stores or countries the same way. **Other stores** keeps the rest of the available offers visible. Remove an extra comparison with **×**. Playnite remembers your choices across restarts.
+
+| To do this | Use |
+| --- | --- |
+| Check a game without wishlisting it | **Find a game** → **Search** |
+| Track a game locally | **Save game** on a result or **Add by title** for a typed name |
+| Compare an imported game | **My wishlist** or **Compare in USD** on its wishlist card |
+| Update the displayed offers | **Refresh prices** |
+
+Store wishlist imports, alerts and price histories retain the original single-country settings. See the [guide](REGIONAL-PRICES.md) for authentication, refreshing a wishlist, and building and testing the extension.
+
+## Prices and credits
+
+Offers come from [IsThereAnyDeal](https://isthereanydeal.com/), [Steam](https://store.steampowered.com/) and [Lootwatch](https://lootwatch.cc/). Check the **Source** column for currency differences. Store coverage varies by country. Confirm the final price and availability at the store.
+
+[Rates By Exchange Rate API](https://www.exchangerate-api.com)
+
+This is a community fork of [Lacro59’s IsThereAnyDeal for Playnite](https://github.com/Lacro59/playnite-isthereanydeal-plugin/tree/v3.5). [MIT license](LICENSE).

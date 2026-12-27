@@ -1,6 +1,6 @@
 ﻿# Regional prices for Playnite Desktop
 
-This local fork of [Lacro59’s IsThereAnyDeal 3.5](https://github.com/Lacro59/playnite-isthereanydeal-plugin/tree/v3.5) adds a **Regional prices** tab. The fork retains the original extension ID and uses the original settings. Updating from the upstream catalog can replace these changes. Keep the local installer and a backup before updating. The upstream MIT license is included.
+This fork of [Lacro59’s IsThereAnyDeal 3.5](https://github.com/Lacro59/playnite-isthereanydeal-plugin/tree/v3.5) adds a **Regional prices** tab. The fork retains the original extension ID and uses the original settings. Updating from the upstream catalog can replace these changes. Keep a copy of the [installer](https://github.com/rodhervan/playnite-isthereanydeal-plugin/releases/latest) and back up your settings before updating. The upstream MIT license is included.
 
 ## Compare a game
 
